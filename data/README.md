@@ -23,6 +23,12 @@ not depend on the current working directory. Expected inputs include:
 | Local historical weather | `cache/weather/<request-hash>.json` | Automatically acquired from Open-Meteo (ERA5-Land); scoped by coordinates, year, model and request version. No user account or credentials required for non-commercial use. |
 | OpenStreetMaps | `external/nordrhein-westfalen-xxxxxx.osm.pbf` | Download: https://download.geofabrik.de/europe/germany.html; Before the first run, execute `prepare_nrw_osm.py`. This creates three separate files in the `external/osm` folder. |
 
+The OSM preparation script uses the optional `osm` dependency extra, which
+requires Python 3.11 or newer. From the repository root, run
+`uv run --python 3.12 --extra osm python prepare_nrw_osm.py`. The script expects
+`data/external/nordrhein-westfalen-261020.osm.pbf` and writes the prepared
+building, road, and driving-network files to `data/external/osm/`.
+
 Ordinary CLI and web calculations acquire temperature data for the centre of the
 selected WGS84 bounding box. Validated matching caches work offline. No legacy CDS/ADS downloader is retained.
 
